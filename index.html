@@ -9,7 +9,24 @@
 <button onclick="pick('Health')">Health</button>
 <p id="choice"></p>
 <script>
-function pick(field) {
-  document.getElementById('choice').textContent = 'Showing news for ' + field;
+async function pick(field) {
+  const box = document.getElementById('choice');
+  box.textContent = 'Loading...';
+  try {
+    const res = await fetch('https://hn.algolia.com/api/v1/search_by_date?tags=story&hitsPerPage=8&query=' + field);
+    const data = await res.json();
+    box.textContent = '';
+    data.hits.forEach(function (story) {
+      const link = document.createElement('a');
+      link.textContent = story.title;
+      link.href = story.url || 'https://news.ycombinator.com/item?id=' + story.objectID;
+      link.target = '_blank';
+      link.style.display = 'block';
+      link.style.margin = '12px 0';
+      box.appendChild(link);
+    });
+  } catch (error) {
+    box.textContent = 'Could not load news. Try again.';
+  }
 }
 </script>
