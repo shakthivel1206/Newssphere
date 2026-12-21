@@ -3,3 +3,13 @@
 <title>NewsSphere</title>
 <h1>NewsSphere</h1>
 <p>A personalised news dashboard for students.</p>
+<h3>Pick your field</h3>
+<button onclick="pick('Technology')">Technology</button>
+<button onclick="pick('Business')">Business</button>
+<button onclick="pick('Health')">Health</button>
+<p id="choice"></p>
+<script>
+function pick(field) {
+  document.getElementById('choice').textContent = 'Showing news for ' + field;
+}
+</script>
